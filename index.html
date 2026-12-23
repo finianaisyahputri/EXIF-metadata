@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXIF Metadata & Privacy Analyzer</title>
+
+  <!-- Library EXIF, HEIC Converter, & Peta -->
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- CSS Clean Minimalis -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>EXIF Metadata & Privacy Analyzer</h1>
+      <p class="subtitle">Identifikasi potensi kebocoran informasi privasi pada citra digital (Modul 3 EH — 3.1.16 File Metadata)</p>
+      <span class="badge-local">Client-Side Processing · Foto tidak dikirim ke server</span>
+    </header>
+
+    <label class="upload-box" id="dropZone">
+      <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/tiff,image/webp,image/heic,image/heif,.heic,.heif" />
+      <p class="upload-title">Klik untuk pilih foto atau seret ke sini</p>
+      <p class="upload-desc">Mendukung JPG, PNG, TIFF, WEBP, dan HEIC/HEIF</p>
+    </label>
+
+    <div id="loadingStatus" class="loading hidden">Memproses foto dan mengekstrak metadata EXIF...</div>
+
+    <main id="resultSection" class="hidden">
+      <div class="grid">
+        <!-- Kolom Kiri -->
+        <section class="card">
+          <h2>Pratinjau & Informasi File</h2>
+          <img id="previewImg" alt="Preview Citra" />
+          <table class="data-table">
+            <tbody id="fileInfoBody"></tbody>
+          </table>
+          <button class="btn-primary" id="downloadCleanBtn">Hapus Metadata & Unduh Foto Aman</button>
+          <p class="helper-text">Membersihkan seluruh metadata EXIF sebelum gambar dibagikan ulang.</p>
+        </section>
+
+        <!-- Kolom Kanan -->
+        <section class="card">
+          <h2>Hasil Analisis Risiko Privasi</h2>
+          <div id="riskBox" class="risk-box"></div>
+
+          <h2 class="section-spacer">Ringkasan Metadata Sensitif</h2>
+          <table class="data-table">
+            <tbody id="summaryExifBody"></tbody>
+          </table>
+
+          <div id="map"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Seluruh Data EXIF yang Terdeteksi</h2>
+        <div id="allExifContainer"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Finia Naisyah Putri · Teknik Informatika, UIN Syarif Hidayatullah Jakarta
+    </footer>
+  </div>
+
+  <!-- Load Class OOP berurutan -->
+  <script src="js/ExifParser.js"></script>
+  <script src="js/PrivacyRiskAnalyzer.js"></script>
+  <script src="js/MapRenderer.js"></script>
+  <script src="js/ImageSanitizer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
